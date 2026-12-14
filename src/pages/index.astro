@@ -1,13 +1,7 @@
-
 ---
 import '../styles/global.css';
-import '../styles/index.css';
 import '../styles/layout.css';
-import '../styles/header.css';
-import '../styles/hero.css';
-import '../styles/items.css';
-import '../styles/contact.css';
-import '../styles/footer.css';
+import '../styles/sections.css';
 ---
 
 <html lang="en">
@@ -15,7 +9,7 @@ import '../styles/footer.css';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="theme-color" content="#101010" />
-    <meta name="description" content="Personal website of dundun" />
+    <meta name="description" content="personal website of dundun6x" />
     <title>xxxxxx</title>
     <script>
       import '../scripts/name.ts';
@@ -24,93 +18,132 @@ import '../styles/footer.css';
   <body>
     <div class="panel">
       <header>
-        <a class="site-name" href="/">sixx.fyi</a>
+        <a class="bar-item site-name" href="/">sixx.fyi</a>
         <nav aria-label="main navigation">
-          <a href="#projects">projects</a>
-          <a href="#notes">notes</a>
-          <a href="#contact">contact</a>
+          <a class="bar-item" href="#projects">projects</a>
+          <a class="bar-item" href="#notes">notes</a>
+          <a class="bar-item" href="#socials">socials</a>
         </nav>
       </header>
       <main>
         <section class="hero">
-          <p class="eyebrow">personal website</p>
+          <p class="eyebrow">home</p>
           <h1 class="hero-title">
-            <span>by </span>
-            <span class="switching-name">xxxxxx</span>
+            hi from <span class="switching-name">xxxxxx</span>
           </h1>
-          <p class="hero-desc">
-            for my projects, notes, and random thoughts
+          <p class="hero-remark">
+            mostly for fun and in pursuit of tidy code
           </p>
         </section>
         <section id="projects" class="projects">
           <p class="eyebrow">projects</p>
           <div class="item-list">
-            <div class="list-item">
+            <a href="https://github.com/dundun6x/website" class="list-item">
               <div class="item-header">
                 <span class="item-title">website</span>
-                <span class="item-status brewing">[brewing]</span>
+                <span class="item-hint">github.com</span>
               </div>
-              <p class="item-desc">
-                this site.
+              <p class="item-remark">
+                this site
               </p>
-            </div>
-            <div class="list-item">
+            </a>
+            <a href="https://github.com/dundun6x/dotfiles" class="list-item">
               <div class="item-header">
                 <span class="item-title">dotfiles</span>
-                <span class="item-status brewing">[brewing]</span>
+                <span class="item-hint">github.com</span>
               </div>
-              <p class="item-desc">
-                shell configs and tools carrying across machines.
+              <p class="item-remark">
+                shell and cli tool configs synced across machines
               </p>
-            </div>
+            </a>
+            <a href="https://github.com/dundun6x/shelf-app" class="list-item">
+              <div class="item-header">
+                <span class="item-title">shelf-app</span>
+                <span class="item-hint">github.com</span>
+              </div>
+              <p class="item-remark">
+                also known as not enough history
+              </p>
+            </a>
+            <a href="https://github.com/dundun6x/unnil-lang" class="list-item">
+              <div class="item-header">
+                <span class="item-title">unnil-lang</span>
+                <span class="item-hint">github.com</span>
+              </div>
+              <p class="item-remark">
+                a functional markup language, inspired by typst
+              </p>
+            </a>
+            <a href="https://github.com/dundun6x/pi-manipulate" class="list-item">
+              <div class="item-header">
+                <span class="item-title">pi-manipulate</span>
+                <span class="item-hint">github.com</span>
+              </div>
+              <p class="item-remark">
+                aggressive manipulation tool for pi coding agent
+              </p>
+            </a>
+            <a href="https://github.com/sixx-archive" class="list-item">
+              <div class="item-header">
+                <span class="item-title">sixx-archive</span>
+                <span class="item-hint">github.com</span>
+              </div>
+              <p class="item-remark">
+                pretty empty, left most stuff on my old pc
+              </p>
+            </a>
           </div>
         </section>
         <section id="notes" class="notes">
           <p class="eyebrow">notes</p>
           <div class="item-list">
-            <div class="list-item">
+            <a href="#" class="list-item">
               <div class="item-header">
-                <span class="item-title">-</span>
-                <span class="item-status drafting">[drafting]</span>
+                <span class="item-title">file-organisation</span>
+                <span class="item-hint">sixx.fyi</span>
               </div>
-              <p class="item-desc">
-                coming soon.
-              </p>
-            </div>
-            <div class="list-item">
+            </a>
+            <a href="#" class="list-item">
               <div class="item-header">
-                <span class="item-title">-</span>
-                <span class="item-status drafting">[drafting]</span>
+                <span class="item-title">random-information</span>
+                <span class="item-hint">sixx.fyi</span>
               </div>
-              <p class="item-desc">
-                coming soon.
-              </p>
-            </div>
+            </a>
           </div>
         </section>
-        <section id="contact" class="contact">
-          <p class="eyebrow">contact</p>
-          <div class="contact-list">
+        <section id="socials" class="socials">
+          <p class="eyebrow">socials</p>
+          <div class="item-list">
             <a
               href="https://github.com/dundun6x"
               target="_blank"
               rel="noopener noreferrer"
-              class="contact-row"
+              class="list-item"
             >
-              <span class="contact-name">github</span>
-              <span class="contact-value">dundun6x ↗</span>
+              <div class="item-header">
+                <span class="item-title">github</span>
+                <span class="item-hint">github.com/dundun6x</span>
+              </div>
             </a>
-            <a href="mailto:dundun6x@gmail.com" class="contact-row">
-              <span class="contact-name">email</span>
-              <span class="contact-value">dundun6x@gmail.com ↗</span>
+            <a href="mailto:dundun6x@gmail.com" class="list-item">
+              <div class="item-header">
+                <span class="item-title">email</span>
+                <span class="item-hint">dundun6x@gmail.com</span>
+              </div>
             </a>
           </div>
         </section>
       </main>
       <footer>
-        <span>© {new Date().getFullYear()} dundun₆ₓ</span>
-        <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">
-          back to top ↑
+        <span class="bar-item footer-copy">
+          <span class="footer-symbol footer-symbol-left" aria-hidden="true">© </span>{new Date().getFullYear()} dundun₆ₓ
+        </span>
+        <a
+          class="bar-item footer-top"
+          href="#top"
+          onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;"
+        >
+          back to top<span class="footer-symbol footer-symbol-right" aria-hidden="true"> ↑</span>
         </a>
       </footer>
     </div>
