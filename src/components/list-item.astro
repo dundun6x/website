@@ -1,0 +1,30 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  hint?: string;
+  remark?: string;
+  newTab?: boolean;
+}
+
+const { href, title, hint, remark, newTab } = Astro.props;
+const openInNewTab = newTab ?? /^https?:\/\//.test(href);
+const hasRemark = Boolean(remark) || Astro.slots.has('default');
+---
+
+<a
+  href={href}
+  class="list-item"
+  target={openInNewTab ? '_blank' : undefined}
+  rel={openInNewTab ? 'noopener noreferrer' : undefined}
+>
+  <div class="item-header">
+    <span class="item-title">{title}</span>
+    {hint && <span class="item-hint">{hint}</span>}
+  </div>
+  {hasRemark && (
+    <p class="item-remark">
+      {remark ?? <slot />}
+    </p>
+  )}
+</a>
