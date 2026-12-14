@@ -8,23 +8,54 @@
 
 :root {
   color-scheme: dark;
-  font-family: "Maple Mono", monospace;
-  color: #e8e8e8;
-  background: #101010;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  background: var(--color-base);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --text-base: 16px;
-  --text-small: 14px;
-
+  /* colors */
+  --color-base: #101010;
+  --color-panel: rgb(16 16 16 / 70%);
+  --color-border: rgb(255 255 255 / 10%);
+  --color-text: #e8e8e8;
+  --color-text-muted: #8a8a8a;
   --accent-green: #b7f36b;
   --accent-orange: #ff9f43;
-  --text-muted: #7a7a7a;
-  --border-subtle: rgb(255 255 255 / 8%);
 
-  --transition-fast: 60ms;
+  /* typography */
+  --font-mono: "Maple Mono", monospace;
+  --text-small: 14px;
+  --text-medium: 16px;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --leading-normal: 1.5;
+
+  /* layout and spacing */
+  --max-width: 1000px;
+  --panel-gap: 20px;
+  --nav-gap: 14px;
+  --bar-padding-x: 28px;
+  --bar-padding-y: 12px;
+  --bar-item-padding-x: 14px;
+  --bar-item-padding-y: 16px;
+  --body-padding-x: 16px;
+  --section-padding: 48px;
+  --item-padding-y: 16px;
+
+  /* motion */
+  --transition: 60ms ease;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --nav-gap: 16px;
+    --bar-padding-x: 20px;
+    --body-padding-x: 12px;
+    --section-padding: 32px 20px;
+  }
 }
 
 * {
@@ -37,17 +68,25 @@ body {
 }
 
 a {
-  padding: 16px 14px;
   color: inherit;
+  text-decoration: none;
+}
+
+.bar-item {
+  padding: var(--bar-item-padding-y) var(--bar-item-padding-x);
+  font-size: var(--text-medium);
+}
+
+a.bar-item {
   text-decoration: underline transparent;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition:
-    text-decoration-color var(--transition-fast) ease,
-    text-underline-offset var(--transition-fast) ease;
+    text-decoration-color var(--transition),
+    text-underline-offset var(--transition);
 }
 
-a:hover {
+a.bar-item:hover {
   text-decoration-color: currentColor;
   text-underline-offset: 6px;
 }

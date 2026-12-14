@@ -1,58 +1,93 @@
-header,
-main,
-footer {
-  width: 100%;
-  max-width: 1000px;
-  margin-inline: auto;
-}
+body {
+  min-height: 100dvh;
+  padding: var(--panel-gap) var(--body-padding-x);
+  background:
+    var(--bg-image) center / cover fixed,
+    #999;
+  background-blend-mode: multiply;
 
-section {
-  padding: 48px;
+  --bg-image: url("/images/rainworld-1.jpg");
 }
 
 .panel {
-  position: relative;
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - var(--panel-gap));
-  min-height: calc(100dvh - var(--panel-gap));
-  max-width: 1000px;
+  min-height: calc(100dvh - var(--panel-gap) * 2);
+  max-width: var(--max-width);
   margin: 0 auto;
-  background: rgb(16 16 16 / 65%);
-  border: 1px solid rgb(255 255 255 / 10%);
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-}
-
-@media (max-width: 600px) {
-  .panel {
-    min-height: calc(100vh - 40px);
-    min-height: calc(100dvh - 40px);
-  }
 }
 
 .panel main {
   flex: 1;
 }
 
-.panel::before {
-  content: "";
+header,
+main,
+footer {
+  width: 100%;
+}
+
+header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--bar-padding-y) var(--bar-padding-x);
+}
+
+header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-gap);
+}
+
+.site-name {
+  font-weight: var(--weight-semibold);
+}
+
+footer {
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-copy,
+.footer-top {
+  position: relative;
+}
+
+.footer-top {
+  flex-shrink: 0;
+}
+
+.footer-symbol {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(
-    rgb(16 16 16 / 15%),
-    rgb(16 16 16 / 15%)
-  );
-  border-radius: inherit;
+  white-space: pre;
+}
+
+.footer-symbol-left {
+  right: calc(100% - var(--bar-item-padding-x));
+}
+
+.footer-symbol-right {
+  left: calc(100% - var(--bar-item-padding-x));
+}
+
+section {
+  padding: var(--section-padding);
 }
 
 .eyebrow {
   margin: 0 0 16px;
   color: var(--accent-green);
   font-size: var(--text-small);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.12em;
 }
