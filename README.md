@@ -1,6 +1,6 @@
 # website
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+[![Built with Astro](https://astro.badg.es/v2/built-with-astro/tiny.svg)](https://astro.build/)
 
 My personal website and digital garden.
 
@@ -8,9 +8,9 @@ Visit: [sixx.fyi](https://sixx.fyi)
 
 ## Tech Stack
 
-- Framework: [Astro](https://astro.build/) + [Starlight](https://starlight.astro.build/)
+- Framework: [Astro](https://astro.build/)
 - Typography: [Maple Mono](https://github.com/subframe7536/Maple-font)
-- Styles: Plain modular CSS (no frameworks)
+- Styles: Plain CSS
 
 ## License
 
