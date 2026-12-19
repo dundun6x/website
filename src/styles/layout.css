@@ -55,7 +55,8 @@ header nav {
   font-size: var(--textsize-m);
 }
 
-header nav .bar-item span {
+header nav .bar-item[data-count]::after {
+  content: ":" attr(data-count);
   color: var(--cat-red);
 }
 

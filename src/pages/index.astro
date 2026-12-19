@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/base-layout.astro';
 import ListItem from '../components/list-item.astro';
+import { credits, projects, socials } from '../data/home';
 
 const notes = await Promise.all(
   (await getCollection('notes')).map(async (note) => {
@@ -42,42 +43,9 @@ const notes = await Promise.all(
   <section id="projects">
     <p class="eyebrow">projects</p>
     <div class="item-list">
-      <ListItem
-        href="https://github.com/dundun6x/website"
-        title="website"
-        hint="github.com"
-        remark="this site"
-      />
-      <ListItem
-        href="https://github.com/dundun6x/dotfiles"
-        title="dotfiles"
-        hint="github.com"
-        remark="shell and cli tool configs synced across machines"
-      />
-      <ListItem
-        href="https://github.com/dundun6x/shelf-app"
-        title="shelf-app"
-        hint="github.com"
-        remark="also known as not enough history"
-      />
-      <ListItem
-        href="https://github.com/dundun6x/undr-lang"
-        title="undr-lang"
-        hint="github.com"
-        remark="a functional markup language, inspired by typst"
-      />
-      <ListItem
-        href="https://github.com/dundun6x/pi-manipulate"
-        title="pi-manipulate"
-        hint="github.com"
-        remark="aggressive manipulation tool for pi coding agent"
-      />
-      <ListItem
-        href="https://github.com/sixx-archive"
-        title="sixx-archive"
-        hint="github.com"
-        remark="pretty empty, left most stuff on my old pc"
-      />
+      {projects.map((item) => (
+        <ListItem {...item} />
+      ))}
     </div>
   </section>
   <section id="notes">
@@ -96,27 +64,17 @@ const notes = await Promise.all(
   <section id="socials">
     <p class="eyebrow">socials</p>
     <div class="item-list">
-      <ListItem
-        href="https://github.com/dundun6x"
-        title="github"
-        hint="github.com/dundun6x"
-      />
-      <ListItem
-        href="mailto:dundun6x@gmail.com"
-        title="email"
-        hint="dundun6x@gmail.com"
-      />
+      {socials.map((item) => (
+        <ListItem {...item} />
+      ))}
     </div>
   </section>
   <section id="credits">
     <p class="eyebrow">credits</p>
     <div class="item-list">
-      <ListItem
-        href="https://dot.cards/miimows"
-        title="miimows at videocult"
-        remark="background artwork"
-        hint="dot.cards"
-      />
+      {credits.map((item) => (
+        <ListItem {...item} />
+      ))}
     </div>
   </section>
 </BaseLayout>

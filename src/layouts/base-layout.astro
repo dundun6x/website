@@ -1,5 +1,7 @@
 ---
+import { getCollection } from 'astro:content';
 import { ClientRouter, fade } from 'astro:transitions';
+import { projects } from '../data/home';
 import '../styles/global.css';
 import '../styles/layout.css';
 import '../styles/sections.css';
@@ -17,6 +19,8 @@ const {
   title = 'xxxxxx',
   description = 'personal website of dundun6x',
 } = Astro.props;
+
+const notesCount = (await getCollection('notes')).length;
 ---
 
 <html lang="en" transition:animate="none" style={`--color-base: ${BASE_COLOR}`}>
@@ -37,9 +41,9 @@ const {
       <header transition:persist>
         <a class="bar-item site-name" href="/">sixx.fyi</a>
         <nav aria-label="main navigation">
-          <a class="bar-item" href="/#projects">project<span>s</span></a>
-          <a class="bar-item" href="/#notes">note<span>s</span></a>
-          <a class="bar-item" href="/#socials">social<span>s</span></a>
+          <a class="bar-item" href="/#projects" data-count={projects.length}>projects</a>
+          <a class="bar-item" href="/#notes" data-count={notesCount}>notes</a>
+          <a class="bar-item" href="/#socials">socials</a>
         </nav>
       </header>
       <main transition:animate={fade({ duration: PAGE_TRANSITION })}>

@@ -1,5 +1,6 @@
 .note {
   margin-top: var(--space-xl);
+  counter-reset: heading;
 }
 
 .note-header {
@@ -17,8 +18,14 @@ article {
   line-height: var(--leading-normal);
 }
 
-.note :is(h1, h2, h3, h4, h5, h6)::first-letter {
+.note :is(h1, h2, h3, h4, h5, h6) {
+  counter-increment: heading;
+}
+
+.note :is(h1, h2, h3, h4, h5, h6)::after {
+  content: "." counter(heading);
   color: var(--heading-accent);
+  font-size: var(--textsize-m);
 }
 
 .note h1 { --heading-accent: var(--cat-red); }
