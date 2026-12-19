@@ -1,0 +1,62 @@
+---
+import { ClientRouter, fade } from 'astro:transitions';
+import '../styles/global.css';
+import '../styles/layout.css';
+import '../styles/sections.css';
+import '../styles/article.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const BASE_COLOR = '#101010';
+const PAGE_TRANSITION = 'var(--page-transition)';
+
+const {
+  title = 'xxxxxx',
+  description = 'personal website of dundun6x',
+} = Astro.props;
+---
+
+<html lang="en" transition:animate="none" style={`--color-base: ${BASE_COLOR}`}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content={BASE_COLOR} />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <ClientRouter />
+    <script>
+      import '../scripts/transition-scroll.ts';
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <div class="panel">
+      <header transition:persist>
+        <a class="bar-item site-name" href="/">sixx.fyi</a>
+        <nav aria-label="main navigation">
+          <a class="bar-item" href="/#projects">project<span>s</span></a>
+          <a class="bar-item" href="/#notes">note<span>s</span></a>
+          <a class="bar-item" href="/#socials">social<span>s</span></a>
+        </nav>
+      </header>
+      <main transition:animate={fade({ duration: PAGE_TRANSITION })}>
+        <slot />
+      </main>
+      <footer transition:persist>
+        <span class="bar-item footer-copy">
+          © {new Date().getFullYear()} dundun₆ₓ
+        </span>
+        <a
+          class="bar-item footer-top"
+          href="#top"
+          onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;"
+        >
+          back to top ↑
+        </a>
+      </footer>
+    </div>
+  </body>
+</html>

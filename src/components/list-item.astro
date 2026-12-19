@@ -23,7 +23,7 @@ const hasRemark = Boolean(remark) || Astro.slots.has('default');
     {hint && <span class="item-hint">{hint}</span>}
   </div>
   {hasRemark && (
-    <p class="item-remark">
+    <p class="remark">
       {remark ?? <slot />}
     </p>
   )}
