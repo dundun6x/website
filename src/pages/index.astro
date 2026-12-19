@@ -1,127 +1,122 @@
 ---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/base-layout.astro';
 import ListItem from '../components/list-item.astro';
-import '../styles/global.css';
-import '../styles/layout.css';
-import '../styles/sections.css';
+
+const notes = await Promise.all(
+  (await getCollection('notes')).map(async (note) => {
+    const { headings } = await render(note);
+    return {
+      href: `/notes/${note.id}`,
+      title: note.data.title ?? headings.find((h) => h.depth === 1)?.text ?? note.id,
+      remark: note.data.description,
+    };
+  }),
+);
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="theme-color" content="#101010" />
-    <meta name="description" content="personal website of dundun6x" />
-    <title>xxxxxx</title>
-    <script>
-      import '../scripts/name.ts';
-    </script>
-  </head>
-  <body>
-    <div class="panel">
-      <header>
-        <a class="bar-item site-name" href="/">sixx.fyi</a>
-        <nav aria-label="main navigation">
-          <a class="bar-item" href="#projects">projects</a>
-          <a class="bar-item" href="#notes">notes</a>
-          <a class="bar-item" href="#socials">socials</a>
-        </nav>
-      </header>
-      <main>
-        <section class="hero">
-          <p class="eyebrow">home</p>
-          <h1 class="hero-title">
-            hi from <span class="switching-name">xxxxxx</span>
-          </h1>
-          <p class="hero-remark">
-            mostly for fun and in pursuit of tidy code
-          </p>
-        </section>
-        <section id="projects" class="projects">
-          <p class="eyebrow">projects</p>
-          <div class="item-list">
-            <ListItem
-              href="https://github.com/dundun6x/website"
-              title="website"
-              hint="github.com"
-              remark="this site"
-            />
-            <ListItem
-              href="https://github.com/dundun6x/dotfiles"
-              title="dotfiles"
-              hint="github.com"
-              remark="shell and cli tool configs synced across machines"
-            />
-            <ListItem
-              href="https://github.com/dundun6x/shelf-app"
-              title="shelf-app"
-              hint="github.com"
-              remark="also known as not enough history"
-            />
-            <ListItem
-              href="https://github.com/dundun6x/unnil-lang"
-              title="unnil-lang"
-              hint="github.com"
-              remark="a functional markup language, inspired by typst"
-            />
-            <ListItem
-              href="https://github.com/dundun6x/pi-manipulate"
-              title="pi-manipulate"
-              hint="github.com"
-              remark="aggressive manipulation tool for pi coding agent"
-            />
-            <ListItem
-              href="https://github.com/sixx-archive"
-              title="sixx-archive"
-              hint="github.com"
-              remark="pretty empty, left most stuff on my old pc"
-            />
-          </div>
-        </section>
-        <section id="notes" class="notes">
-          <p class="eyebrow">notes</p>
-          <div class="item-list">
-            <ListItem
-              href="#"
-              title="file-organisation"
-              hint="sixx.fyi"
-            />
-            <ListItem
-              href="#"
-              title="random-information"
-              hint="sixx.fyi"
-            />
-          </div>
-        </section>
-        <section id="socials" class="socials">
-          <p class="eyebrow">socials</p>
-          <div class="item-list">
-            <ListItem
-              href="https://github.com/dundun6x"
-              title="github"
-              hint="github.com/dundun6x"
-            />
-            <ListItem
-              href="mailto:dundun6x@gmail.com"
-              title="email"
-              hint="dundun6x@gmail.com"
-            />
-          </div>
-        </section>
-      </main>
-      <footer>
-        <span class="bar-item footer-copy">
-          <span class="footer-symbol footer-symbol-left" aria-hidden="true">© </span>
-          {new Date().getFullYear()} dundun₆ₓ
-        </span>
-        <a
-          class="bar-item footer-top"
-          href="#top"
-          onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;"
-        >
-          back to top
-          <span class="footer-symbol footer-symbol-right" aria-hidden="true"> ↑</span>
-        </a>
-      </footer>
+<BaseLayout>
+  <script>
+    import '../scripts/name.ts';
+  </script>
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">home</p>
+      <h1>
+        hi from <span class="switching-name">xxxxxx</span>
+      </h1>
+      <p class="remark">
+        elegance is all i need
+      </p>
     </div>
-  </body>
-</html>
+    <img
+      class="hero-avatar"
+      src="https://github.com/dundun6x.png"
+      alt="dundun6x avatar"
+      width="144"
+      height="144"
+      loading="eager"
+      decoding="async"
+    />
+  </section>
+  <section id="projects">
+    <p class="eyebrow">projects</p>
+    <div class="item-list">
+      <ListItem
+        href="https://github.com/dundun6x/website"
+        title="website"
+        hint="github.com"
+        remark="this site"
+      />
+      <ListItem
+        href="https://github.com/dundun6x/dotfiles"
+        title="dotfiles"
+        hint="github.com"
+        remark="shell and cli tool configs synced across machines"
+      />
+      <ListItem
+        href="https://github.com/dundun6x/shelf-app"
+        title="shelf-app"
+        hint="github.com"
+        remark="also known as not enough history"
+      />
+      <ListItem
+        href="https://github.com/dundun6x/undr-lang"
+        title="undr-lang"
+        hint="github.com"
+        remark="a functional markup language, inspired by typst"
+      />
+      <ListItem
+        href="https://github.com/dundun6x/pi-manipulate"
+        title="pi-manipulate"
+        hint="github.com"
+        remark="aggressive manipulation tool for pi coding agent"
+      />
+      <ListItem
+        href="https://github.com/sixx-archive"
+        title="sixx-archive"
+        hint="github.com"
+        remark="pretty empty, left most stuff on my old pc"
+      />
+    </div>
+  </section>
+  <section id="notes">
+    <p class="eyebrow">notes</p>
+    <div class="item-list">
+      {notes.map((note) => (
+        <ListItem
+          href={note.href}
+          title={note.title}
+          remark={note.remark}
+          hint="sixx.fyi"
+        />
+      ))}
+    </div>
+  </section>
+  <section id="socials">
+    <p class="eyebrow">socials</p>
+    <div class="item-list">
+      <ListItem
+        href="https://github.com/dundun6x"
+        title="github"
+        hint="github.com/dundun6x"
+      />
+      <ListItem
+        href="mailto:dundun6x@gmail.com"
+        title="email"
+        hint="dundun6x@gmail.com"
+      />
+    </div>
+  </section>
+  <section id="credits">
+    <p class="eyebrow">credits</p>
+    <div class="item-list">
+      <ListItem
+        href="https://dot.cards/miimows"
+        title="miimows at videocult"
+        remark="background artwork"
+        hint="dot.cards"
+      />
+    </div>
+  </section>
+</BaseLayout>
